@@ -3,7 +3,7 @@
  * Arikaim
  *
  * @link        http://www.arikaim.com
- * @copyright   Copyright (c)  Konstantin Atanasov <info@arikaim.com>
+ * @copyright   Copyright (c)  Intersoft <info@arikaim.com>
  * @license     http://www.arikaim.com/license
  * 
 */
@@ -16,6 +16,15 @@ use Arikaim\Extensions\Currency\Models\Currency;
 */
 trait CurrencyRelation 
 {    
+    /**
+     * Init trait
+     * @return void
+     */
+    protected function initializeCurrencyRelation()
+    {
+        $this->fillable[] = $this->getCurrencyIdAttributeName();
+    }
+
     /**
      * Currency relation
      *
